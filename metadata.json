@@ -1,0 +1,6 @@
+{
+  "name": "Hilos Ensueños Mayorista",
+  "description": "PWA mayorista mobile-first para clientes B2B de Hilos Ensueños (Tigre, Buenos Aires). Catálogo rápido por colores, pedidos por WhatsApp y sincronización con Tiendanube.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
