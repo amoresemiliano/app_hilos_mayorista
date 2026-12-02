@@ -1,14 +1,18 @@
 import React, { useMemo } from 'react';
 import {
+  Armchair,
   ChevronRight,
-  Cloud,
+  Circle,
+  Frame,
+  Gift,
+  Lamp,
   Layers,
-  Package,
   Plus,
   RotateCcw,
-  Scissors,
   Sparkles,
+  Tag,
   TrendingUp,
+  Wind,
 } from 'lucide-react';
 import {
   CartItem,
@@ -36,12 +40,15 @@ interface HomeViewProps {
   onClearSearch: () => void;
 }
 
-const CATEGORY_ICONS: Record<CategoryId, React.ComponentType<{ className?: string }>> = {
-  hilados: Layers,
-  'agujas-accesorios': Scissors,
-  merceria: Sparkles,
-  'vellon-rellenos': Cloud,
-  'kits-combos': Package,
+const CATEGORY_ICONS_BY_SLUG: Record<string, React.ComponentType<{ className?: string }>> = {
+  aromatizacion: Wind,
+  cuadros: Frame,
+  decoracion: Sparkles,
+  espejos: Circle,
+  iluminacion: Lamp,
+  muebles: Armchair,
+  textil: Layers,
+  'gift-cards': Gift,
 };
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -143,25 +150,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
     );
   }
 
+  const firstName = user.fullName.trim().split(/\s+/)[0] || user.fullName;
+
   return (
     <div className="pb-6 space-y-6">
-      {/* Saludo compacto + lista activa */}
+      {/* Saludo compacto derivado del perfil del cliente (sin badges comerciales) */}
       <section className="px-4 pt-4">
-        <div className="rounded-2xl bg-[#F8F6F4] border border-[#EAE4DE] px-4 py-3 flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-[11px] text-[#757575] truncate">{user.businessName}</p>
-            <p className="text-sm font-semibold text-[#2D2D2D] truncate">
-              Hola, {user.fullName.split(' ')[0]}
-            </p>
-          </div>
-          <span className="px-2.5 py-1 rounded-lg bg-[#E8DDD5] text-[#5F3C36] text-[10px] font-semibold whitespace-nowrap shrink-0">
-            {user.priceList.replace('Lista ', '')}
-          </span>
+        <div className="rounded-2xl bg-[#F8F6F4] border border-[#EAE4DE] px-4 py-3">
+          <p className="text-sm font-semibold text-[#2D2D2D] truncate">Hola, {firstName}</p>
+          <p className="text-[11px] text-[#757575] truncate mt-0.5">{user.businessName}</p>
         </div>
       </section>
 
-      {/* Accesos rápidos a Categorías de www.hilosensuenios.com */}
-      <section aria-label="Categorías principales">
+      {/* Accesos rápidos a Categorías (ordenadas según backend) */}
+      <section aria-label="Categorías de Hilos en Sueños">
         <div className="px-4 flex items-center justify-between mb-2.5">
           <h2 className="font-display text-base font-semibold text-[#2D2D2D]">Categorías</h2>
           <button
@@ -176,19 +178,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="flex gap-2.5 overflow-x-auto no-scrollbar px-4 pb-1">
           {categories.map((cat) => {
-            const Icon = CATEGORY_ICONS[cat.id];
+            const Icon = CATEGORY_ICONS_BY_SLUG[cat.slug] || Tag;
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(cat.id)}
-                className="flex flex-col items-center gap-1.5 w-[72px] shrink-0 group cursor-pointer"
+                className="flex flex-col items-center gap-1.5 w-[76px] shrink-0 group cursor-pointer"
               >
                 <span className="w-14 h-14 rounded-2xl bg-[#F8F6F4] group-hover:bg-[#E8DDD5]/70 border border-[#EAE4DE] flex items-center justify-center text-[#B5726A] transition-colors">
                   <Icon className="w-5 h-5" />
                 </span>
                 <span className="text-[11px] font-medium text-[#2D2D2D] text-center leading-tight line-clamp-1">
-                  {cat.shortName}
+                  {cat.name}
                 </span>
               </button>
             );

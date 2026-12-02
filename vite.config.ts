@@ -15,9 +15,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'Hilos Ensueños Mayorista',
-          short_name: 'H. Ensueños',
-          description: 'Catálogo mayorista B2B de hilados, lanas, agujas y mercería en Tigre, Buenos Aires.',
+          name: 'Hilos en Sueños',
+          short_name: 'Hilos en Sueños',
+          description: 'Catálogo mayorista de Hilos en Sueños en Tigre, Buenos Aires.',
           theme_color: '#FFFFFF',
           background_color: '#F8F6F4',
           display: 'standalone',
@@ -54,6 +54,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff,woff2}'],
+          globIgnores: ['assets/aistudio/**'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

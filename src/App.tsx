@@ -2,15 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertPreferences,
   CartItem,
+  Category,
   CategoryId,
   HabitualProductSummary,
   Order,
   Product,
   PushNotification,
+  SubcategoryId,
   WholesaleUser,
 } from './types/wholesale';
 import {
-  STORE_CATEGORIES,
+  DEFAULT_CATEGORIES,
   computeHabitualProducts,
   computeInterestProfile,
   wholesaleApi,
@@ -33,6 +35,7 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 
 export default function App() {
   const [user, setUser] = useState<WholesaleUser | null>(() => wholesaleApi.getStoredSession());
+  const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES);
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [cartItems, setCartItems] = useState<CartItem[]>(() => wholesaleApi.getCart());
@@ -46,7 +49,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('home');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategoryId, setSelectedCategoryId] = useState<'all' | CategoryId>('all');
-  const [selectedSubcategory, setSelectedSubcategory] = useState('Todas');
+  const [selectedSubcategoryId, setSelectedSubcategoryId] = useState<'all' | SubcategoryId>('all');
 
   const [activeVariantProduct, setActiveVariantProduct] = useState<Product | null>(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -58,6 +61,7 @@ export default function App() {
   const scrollContainerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    wholesaleApi.getCategories().then(setCategories);
     wholesaleApi.getProducts().then(setProducts);
   }, []);
 
@@ -77,8 +81,8 @@ export default function App() {
   }, [activeTab]);
 
   const interestProfile = useMemo(
-    () => computeInterestProfile(orders, products, viewedCounts),
-    [orders, products, viewedCounts]
+    () => computeInterestProfile(orders, products, categories, viewedCounts),
+    [orders, products, categories, viewedCounts]
   );
 
   const habitualProducts = useMemo(
@@ -130,14 +134,14 @@ export default function App() {
 
   const handleSelectCategoryFromHome = (categoryId: CategoryId) => {
     setSelectedCategoryId(categoryId);
-    setSelectedSubcategory('Todas');
+    setSelectedSubcategoryId('all');
     setSearchQuery('');
     setActiveTab('catalog');
   };
 
   const handleSelectCategoryInCatalog = (categoryId: 'all' | CategoryId) => {
     setSelectedCategoryId(categoryId);
-    setSelectedSubcategory('Todas');
+    setSelectedSubcategoryId('all');
   };
 
   const handleAddBatchToCart = (product: Product, quantities: Record<string, number>) => {
@@ -284,7 +288,12 @@ export default function App() {
 
   const handleSimulatePush = () => {
     if (!user) return;
-    const simulated = wholesaleApi.generateProfiledPush(interestProfile, user.alertPreferences);
+    const simulated = wholesaleApi.generateProfiledPush(
+      interestProfile,
+      categories,
+      products,
+      user.alertPreferences
+    );
     const updated = [simulated, ...notifications];
     setNotifications(updated);
     wholesaleApi.saveNotifications(updated);
@@ -345,7 +354,7 @@ export default function App() {
         {activeTab === 'home' && (
           <HomeView
             user={user}
-            categories={STORE_CATEGORIES}
+            categories={categories}
             products={products}
             cartItems={cartItems}
             habitualProducts={habitualProducts}
@@ -360,14 +369,14 @@ export default function App() {
 
         {activeTab === 'catalog' && (
           <CatalogView
-            categories={STORE_CATEGORIES}
+            categories={categories}
             products={products}
             cartItems={cartItems}
             searchQuery={searchQuery}
             selectedCategoryId={selectedCategoryId}
-            selectedSubcategory={selectedSubcategory}
+            selectedSubcategoryId={selectedSubcategoryId}
             onSelectCategory={handleSelectCategoryInCatalog}
-            onSelectSubcategory={setSelectedSubcategory}
+            onSelectSubcategory={setSelectedSubcategoryId}
             onClearSearch={() => setSearchQuery('')}
             onOpenVariants={handleOpenVariants}
           />
@@ -384,7 +393,7 @@ export default function App() {
         {activeTab === 'profile' && (
           <ProfileView
             user={user}
-            categories={STORE_CATEGORIES}
+            categories={categories}
             interestProfile={interestProfile}
             onSyncTiendanube={handleSyncTiendanube}
             onUpdateAlertPreferences={handleUpdateAlertPreferences}

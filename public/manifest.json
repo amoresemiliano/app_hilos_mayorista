@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Hilos Ensueños Mayorista",
-  "short_name": "H. Ensueños",
-  "description": "Catálogo mayorista B2B de hilados, lanas, algodones, agujas y artículos de mercería en Casuarinas 60, Tigre (www.hilosensuenios.com).",
+  "name": "Hilos en Sueños",
+  "short_name": "Hilos en Sueños",
+  "description": "Catálogo mayorista de Hilos en Sueños en Casuarinas 60, Tigre (www.hilosensuenios.com).",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Check, RefreshCw, ShieldCheck, Store } from 'lucide-react';
 import { LoginCredentials, RegisterWholesaleInput, WholesaleUser } from '../types/wholesale';
-import { API_CONFIG, wholesaleApi } from '../services/api';
+import { API_CONFIG, DEMO_WHOLESALE_USER, wholesaleApi } from '../services/api';
 import { PWAInstallBanner } from './PWAInstallBanner';
 import { ProductImage } from './ProductImage';
 
@@ -97,16 +97,16 @@ export const LoginView: React.FC<LoginViewProps> = ({ onAuthenticated }) => {
         <div className="flex items-center justify-between gap-3 mb-4">
           <div>
             <p className="font-display text-2xl font-semibold text-[#2D2D2D] leading-none">
-              Hilos Ensueños
+              Hilos en Sueños
             </p>
             <p className="text-[11px] text-[#757575] mt-1">
-              Mayorista B2B · Casuarinas 60, Tigre
+              Casuarinas 60, Tigre
             </p>
           </div>
           <div className="w-12 h-12 rounded-2xl overflow-hidden border border-[#EAE4DE] bg-[#F8F6F4] shrink-0">
             <ProductImage
               src="/src/assets/images/yarn_merino_sedificada_1796148343457.jpg"
-              alt="Hilados artesanales Hilos Ensueños"
+              alt="Hilos en Sueños"
               className="w-full h-full object-cover"
             />
           </div>
@@ -123,7 +123,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onAuthenticated }) => {
           <span>Ingresar como Mayorista Demo</span>
         </button>
         <p className="mt-1.5 text-center text-[11px] text-[#757575]">
-          Prueba instantánea con <strong>Tejidos del Delta</strong> (Tiendanube vinculado)
+          Prueba instantánea con <strong>{DEMO_WHOLESALE_USER.businessName}</strong> (Tiendanube
+          vinculado)
         </p>
 
         {/* Divisor limpio */}

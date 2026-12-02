@@ -24,7 +24,7 @@ export const PushToastBanner: React.FC<PushToastBannerProps> = ({
       <div className="bg-[#2D2D2D] text-white rounded-2xl shadow-2xl border border-white/10 p-3 flex items-start gap-2.5">
         <img
           src="/icon.svg"
-          alt="Hilos Ensueños"
+          alt="Hilos en Sueños"
           className="w-9 h-9 rounded-xl shrink-0 border border-white/15"
         />
         <button
@@ -33,7 +33,7 @@ export const PushToastBanner: React.FC<PushToastBannerProps> = ({
           className="flex-1 min-w-0 text-left cursor-pointer"
         >
           <div className="flex items-center justify-between gap-2 text-[10px] text-white/70">
-            <span className="font-semibold text-[#E8C5BE]">Hilos Ensueños</span>
+            <span className="font-semibold text-[#E8C5BE]">Hilos en Sueños</span>
             <span>ahora</span>
           </div>
           <p className="mt-0.5 text-xs font-semibold leading-snug text-white">

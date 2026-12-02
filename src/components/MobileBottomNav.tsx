@@ -14,7 +14,7 @@ interface MobileBottomNavProps {
 const TABS: { id: AppTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'home', label: 'Inicio', icon: Home },
   { id: 'catalog', label: 'Catálogo', icon: Grid2x2 },
-  { id: 'orders', label: 'Mis Pedidos', icon: ClipboardList },
+  { id: 'orders', label: 'Mis pedidos', icon: ClipboardList },
   { id: 'profile', label: 'Perfil', icon: User },
 ];
 
@@ -46,7 +46,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         </div>
       )}
 
-      {/* Barra inferior fija: Inicio, Catálogo, Mis Pedidos, Perfil */}
+      {/* Barra inferior fija: Inicio, Catálogo, Mis pedidos, Perfil */}
       <nav aria-label="Navegación principal" className="grid grid-cols-4 items-center h-14 pb-safe">
         {TABS.map((tab) => {
           const Icon = tab.icon;

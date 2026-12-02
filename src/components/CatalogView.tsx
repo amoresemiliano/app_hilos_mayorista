@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { CartItem, Category, CategoryId, Product } from '../types/wholesale';
+import { CartItem, Category, CategoryId, Product, SubcategoryId } from '../types/wholesale';
 import { ProductCard } from './ProductCard';
 
 interface CatalogViewProps {
@@ -8,9 +8,9 @@ interface CatalogViewProps {
   cartItems: CartItem[];
   searchQuery: string;
   selectedCategoryId: 'all' | CategoryId;
-  selectedSubcategory: string;
+  selectedSubcategoryId: 'all' | SubcategoryId;
   onSelectCategory: (categoryId: 'all' | CategoryId) => void;
-  onSelectSubcategory: (subcategory: string) => void;
+  onSelectSubcategory: (subcategoryId: 'all' | SubcategoryId) => void;
   onClearSearch: () => void;
   onOpenVariants: (product: Product) => void;
 }
@@ -21,7 +21,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   cartItems,
   searchQuery,
   selectedCategoryId,
-  selectedSubcategory,
+  selectedSubcategoryId,
   onSelectCategory,
   onSelectSubcategory,
   onClearSearch,
@@ -46,7 +46,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
       if (selectedCategoryId !== 'all' && product.categoryId !== selectedCategoryId) {
         return false;
       }
-      if (selectedSubcategory !== 'Todas' && product.subcategory !== selectedSubcategory) {
+      if (selectedSubcategoryId !== 'all' && product.subcategoryId !== selectedSubcategoryId) {
         return false;
       }
       if (!q) return true;
@@ -64,15 +64,15 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
         )
       );
     });
-  }, [products, searchQuery, selectedCategoryId, selectedSubcategory]);
+  }, [products, searchQuery, selectedCategoryId, selectedSubcategoryId]);
 
   return (
     <div className="pb-6">
-      {/* Filtro horizontal por categorías de www.hilosensuenios.com */}
+      {/* Filtro horizontal por categorías */}
       <div className="bg-white border-b border-[#EAE4DE] pt-3 pb-2.5">
         <div
           role="tablist"
-          aria-label="Categorías de Hilos Ensueños"
+          aria-label="Categorías de Hilos en Sueños"
           className="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4"
         >
           <button
@@ -110,23 +110,37 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           })}
         </div>
 
-        {/* Subcategorías dinámicas según la categoría elegida */}
-        {activeCategory && (
-          <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4">
-            {['Todas', ...activeCategory.subcategories].map((sub) => {
-              const isSubActive = selectedSubcategory === sub;
+        {/* Subcategorías dinámicas desacopladas por ID */}
+        {activeCategory && activeCategory.subcategories.length > 0 && (
+          <div
+            aria-label={`Subcategorías de ${activeCategory.name}`}
+            className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar px-4"
+          >
+            <button
+              type="button"
+              onClick={() => onSelectSubcategory('all')}
+              className={`min-h-[32px] px-3 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                selectedSubcategoryId === 'all'
+                  ? 'bg-[#E8DDD5] text-[#2D2D2D] font-semibold'
+                  : 'text-[#757575] hover:bg-[#F8F6F4]'
+              }`}
+            >
+              Todas
+            </button>
+            {activeCategory.subcategories.map((sub) => {
+              const isSubActive = selectedSubcategoryId === sub.id;
               return (
                 <button
-                  key={sub}
+                  key={sub.id}
                   type="button"
-                  onClick={() => onSelectSubcategory(sub)}
+                  onClick={() => onSelectSubcategory(sub.id)}
                   className={`min-h-[32px] px-3 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     isSubActive
                       ? 'bg-[#E8DDD5] text-[#2D2D2D] font-semibold'
                       : 'text-[#757575] hover:bg-[#F8F6F4]'
                   }`}
                 >
-                  {sub}
+                  {sub.name}
                 </button>
               );
             })}

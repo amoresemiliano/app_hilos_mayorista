@@ -109,7 +109,7 @@ export const WhatsAppConfirmModal: React.FC<WhatsAppConfirmModalProps> = ({
               }}
               className="min-h-[42px] px-3 py-2 rounded-xl bg-[#F8F6F4] hover:bg-[#EFECE8] text-[#2D2D2D] text-xs font-semibold cursor-pointer"
             >
-              Ver Mis Pedidos
+              Ver Mis pedidos
             </button>
             <button
               type="button"

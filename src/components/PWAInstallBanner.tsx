@@ -26,31 +26,27 @@ export const PWAInstallBanner: React.FC = () => {
   return (
     <>
       <div className="bg-[#F8F6F4] border-b border-[#EAE4DE] px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
-        <div className="flex items-center gap-2 min-w-0">
+        <button
+          type="button"
+          onClick={handleInstallClick}
+          aria-label="Instalar Hilos en Sueños"
+          className="inline-flex items-center gap-2 text-[#2D2D2D] hover:text-[#B5726A] transition-colors cursor-pointer"
+        >
           <Smartphone className="w-3.5 h-3.5 text-[#B5726A] shrink-0" aria-hidden="true" />
-          <p className="text-[11px] font-medium text-[#2D2D2D] truncate">
-            Instalar App Hilos Ensueños
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={handleInstallClick}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#B5726A] hover:bg-[#A06058] text-white text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#B5726A] hover:bg-[#A06058] text-white text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0">
             <Download className="w-3 h-3" aria-hidden="true" />
             <span>Instalar</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setDismissed(true)}
-            aria-label="Cerrar aviso de instalación"
-            className="p-1 rounded-md text-[#757575] hover:text-[#2D2D2D] hover:bg-[#E8DDD5]/60 transition-colors cursor-pointer"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Cerrar aviso de instalación"
+          className="p-1 rounded-md text-[#757575] hover:text-[#2D2D2D] hover:bg-[#E8DDD5]/60 transition-colors cursor-pointer"
+        >
+          <X className="w-3.5 h-3.5" />
+        </button>
       </div>
 
       {showGuideModal && (
@@ -70,14 +66,14 @@ export const PWAInstallBanner: React.FC = () => {
               <div className="flex items-center gap-3">
                 <img
                   src="/icon.svg"
-                  alt="Ícono Hilos Ensueños"
+                  alt="Ícono Hilos en Sueños"
                   className="w-11 h-11 rounded-xl border border-[#EAE4DE] shrink-0"
                 />
                 <div>
                   <h3 id="pwa-modal-title" className="font-display text-base font-semibold text-[#2D2D2D]">
-                    Instalar Hilos Ensueños
+                    Hilos en Sueños
                   </h3>
-                  <p className="text-[11px] text-[#757575]">App Mayorista · Tigre, Buenos Aires</p>
+                  <p className="text-[11px] text-[#757575]">Casuarinas 60, Tigre, Buenos Aires</p>
                 </div>
               </div>
               <button

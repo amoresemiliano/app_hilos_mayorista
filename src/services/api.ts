@@ -2,7 +2,7 @@ import {
   AlertPreferences,
   CartItem,
   Category,
-  CategoryName,
+  CategoryId,
   HabitualProductSummary,
   LoginCredentials,
   Order,
@@ -27,404 +27,410 @@ export const API_CONFIG = {
 };
 
 const STORAGE_KEYS = {
-  USER: 'he_mayorista_user_v2',
-  ORDERS: 'he_mayorista_orders_v2',
-  NOTIFICATIONS: 'he_mayorista_notifications_v2',
-  CART: 'he_mayorista_cart_v2',
-  VIEWS: 'he_mayorista_views_v2',
+  USER: 'he_mayorista_user_v3',
+  ORDERS: 'he_mayorista_orders_v3',
+  NOTIFICATIONS: 'he_mayorista_notifications_v3',
+  CART: 'he_mayorista_cart_v3',
+  VIEWS: 'he_mayorista_views_v3',
 };
 
-export const STORE_CATEGORIES: Category[] = [
+/**
+ * Categorías y subcategorías desacopladas por ID estable y ordenadas para recibir
+ * datos reales directamente desde el backend cuando se conecte la API REST.
+ */
+export const DEFAULT_CATEGORIES: Category[] = [
   {
-    id: 'hilados',
-    name: 'Hilados',
-    shortName: 'Hilados',
+    id: 'cat-aromatizacion',
+    slug: 'aromatizacion',
+    name: 'Aromatización',
+    sortOrder: 1,
     subcategories: [
-      'Algodones',
-      'Lanas e Invierno',
-      'Acrílicos / Cashmilon',
-      'Fantasía y Texturados',
-      'Macramé y Totora',
+      { id: 'sub-aro-difusores', categoryId: 'cat-aromatizacion', slug: 'difusores-refills', name: 'Difusores y Refills', sortOrder: 1 },
+      { id: 'sub-aro-sprays', categoryId: 'cat-aromatizacion', slug: 'home-sprays', name: 'Home Sprays', sortOrder: 2 },
+      { id: 'sub-aro-velas', categoryId: 'cat-aromatizacion', slug: 'velas', name: 'Velas Aromáticas', sortOrder: 3 },
     ],
   },
   {
-    id: 'agujas-accesorios',
-    name: 'Agujas y Accesorios',
-    shortName: 'Agujas',
+    id: 'cat-cuadros',
+    slug: 'cuadros',
+    name: 'Cuadros',
+    sortOrder: 2,
     subcategories: [
-      'Crochet',
-      'Tricot / Dos Agujas',
-      'Marcadores, Tijeras y Centímetros',
+      { id: 'sub-cua-madera', categoryId: 'cat-cuadros', slug: 'enmarcados', name: 'Cuadros Enmarcados', sortOrder: 1 },
+      { id: 'sub-cua-sets', categoryId: 'cat-cuadros', slug: 'sets-pared', name: 'Sets de Pared', sortOrder: 2 },
     ],
   },
   {
-    id: 'merceria',
-    name: 'Mercería',
-    shortName: 'Mercería',
+    id: 'cat-decoracion',
+    slug: 'decoracion',
+    name: 'Decoración',
+    sortOrder: 3,
     subcategories: [
-      'Cintas y Elásticos',
-      'Botones y Broches',
-      'Hilos de Coser y Bordar',
+      { id: 'sub-dec-hierro', categoryId: 'cat-decoracion', slug: 'accesorios-hierro', name: 'Accesorios Hierro', sortOrder: 1 },
+      { id: 'sub-dec-kraft', categoryId: 'cat-decoracion', slug: 'adornos-kraft', name: 'Adornos y Kraft', sortOrder: 2 },
+      { id: 'sub-dec-ceramica', categoryId: 'cat-decoracion', slug: 'ceramica-flores', name: 'Cerámica y Flores', sortOrder: 3 },
     ],
   },
   {
-    id: 'vellon-rellenos',
-    name: 'Vellón y Rellenos',
-    shortName: 'Vellón',
-    subcategories: ['Vellón Siliconado', 'Guata'],
+    id: 'cat-espejos',
+    slug: 'espejos',
+    name: 'Espejos',
+    sortOrder: 4,
+    subcategories: [
+      { id: 'sub-esp-pared', categoryId: 'cat-espejos', slug: 'espejos-pared', name: 'Espejos de Pared', sortOrder: 1 },
+      { id: 'sub-esp-pie', categoryId: 'cat-espejos', slug: 'espejos-pie', name: 'Espejos de Pie', sortOrder: 2 },
+    ],
   },
   {
-    id: 'kits-combos',
-    name: 'Kits y Combos Mayoristas',
-    shortName: 'Combos',
-    subcategories: ['Packs por Curva de Colores', 'Packs por Kilo'],
+    id: 'cat-iluminacion',
+    slug: 'iluminacion',
+    name: 'Iluminación',
+    sortOrder: 5,
+    subcategories: [
+      { id: 'sub-ilu-colgantes', categoryId: 'cat-iluminacion', slug: 'lamparas-colgantes', name: 'Lámparas Colgantes', sortOrder: 1 },
+      { id: 'sub-ilu-mesa', categoryId: 'cat-iluminacion', slug: 'lamparas-mesa-pie', name: 'Lámparas de Mesa y Pie', sortOrder: 2 },
+    ],
+  },
+  {
+    id: 'cat-muebles',
+    slug: 'muebles',
+    name: 'Muebles',
+    sortOrder: 6,
+    subcategories: [
+      { id: 'sub-mue-auxiliares', categoryId: 'cat-muebles', slug: 'mesas-auxiliares', name: 'Mesas Auxiliares y Nido', sortOrder: 1 },
+      { id: 'sub-mue-arrime', categoryId: 'cat-muebles', slug: 'mesas-arrime', name: 'Mesas de Arrime y Estantes', sortOrder: 2 },
+    ],
+  },
+  {
+    id: 'cat-textil',
+    slug: 'textil',
+    name: 'Textil',
+    sortOrder: 7,
+    subcategories: [
+      { id: 'sub-tex-mantas', categoryId: 'cat-textil', slug: 'mantas-telar', name: 'Mantas y Caminos', sortOrder: 1 },
+      { id: 'sub-tex-almohadones', categoryId: 'cat-textil', slug: 'almohadones', name: 'Almohadones', sortOrder: 2 },
+    ],
+  },
+  {
+    id: 'cat-gift-cards',
+    slug: 'gift-cards',
+    name: 'Gift Cards',
+    sortOrder: 8,
+    subcategories: [
+      { id: 'sub-gif-digital', categoryId: 'cat-gift-cards', slug: 'digitales', name: 'Gift Cards Digitales', sortOrder: 1 },
+      { id: 'sub-gif-impresa', categoryId: 'cat-gift-cards', slug: 'impresas', name: 'Gift Cards Impresas', sortOrder: 2 },
+    ],
   },
 ];
 
 const MOCK_PRODUCTS: Product[] = [
   {
-    id: 'prod-algodon-peinado-86',
-    sku: 'HE-ALG-86',
-    name: 'Hilo de Algodón Peinado 8/6',
-    categoryId: 'hilados',
-    category: 'Hilados',
-    subcategory: 'Algodones',
+    id: 'prod-manta-telar',
+    sku: 'HS-TEX-150',
+    name: 'Manta Telar Surtida 150x200cm',
+    categoryId: 'cat-textil',
+    category: 'Textil',
+    subcategoryId: 'sub-tex-mantas',
+    subcategory: 'Mantas y Caminos',
     description:
-      'Algodón 100% peinado semigrueso de 6 hebras. Torsión pareja, sin pelusa, ideal para amigurumis, mantas y tejido crochet.',
-    unitLabel: 'Pack x 6 ovillos (600 g)',
-    packDetail: '6 ovillos de 100 g',
-    packSize: 6,
-    wholesalePrice: 14500,
-    retailReferencePrice: 21800,
+      'Manta tejida en telar artesanal de algodón con flecos naturales. Alta rotación para living y pie de cama.',
+    unitLabel: 'Pack x 4 unidades',
+    packDetail: '4 mantas 150x200 cm',
+    packSize: 4,
+    wholesalePrice: 91000,
+    retailReferencePrice: 140000,
     imageUrl: '/src/assets/images/yarn_algodon_peinado_1796148344826.jpg',
-    totalStock: 234,
-    composition: '100% Algodón Peinado Premium',
-    needleRecommendation: 'Crochet 3.5 a 4.5 mm',
+    totalStock: 86,
+    composition: '100% Algodón de Telar',
     weeklyFeatured: true,
     wholesaleRank: 1,
     weeklyDemandText: '48 mayoristas pidieron esta semana',
     isRestocked: true,
-    restockNote: 'Entró partida nueva de Algodón 8/6',
+    restockNote: 'Entró partida nueva de Mantas Telar',
     variants: [
-      { id: 'v-alg-crudo', sku: 'HE-ALG-86-CRU', colorName: 'Crudo', colorHex: '#F0EAE0', dyeLot: 'A-204', stock: 54, minOrderQty: 1 },
-      { id: 'v-alg-rosa', sku: 'HE-ALG-86-ROS', colorName: 'Rosa Viejo', colorHex: '#CFA09B', dyeLot: 'A-206', stock: 38, minOrderQty: 1 },
-      { id: 'v-alg-vison', sku: 'HE-ALG-86-VIS', colorName: 'Visón', colorHex: '#B9A392', dyeLot: 'A-209', stock: 32, minOrderQty: 1 },
-      { id: 'v-alg-arena', sku: 'HE-ALG-86-ARE', colorName: 'Arena', colorHex: '#D8C4AD', dyeLot: 'A-208', stock: 36, minOrderQty: 1 },
-      { id: 'v-alg-terra', sku: 'HE-ALG-86-TER', colorName: 'Terracota', colorHex: '#B86E5C', dyeLot: 'A-211', stock: 29, minOrderQty: 1 },
-      { id: 'v-alg-verde', sku: 'HE-ALG-86-VSE', colorName: 'Verde Seco', colorHex: '#717E5D', dyeLot: 'A-215', stock: 25, minOrderQty: 1 },
-      { id: 'v-alg-blanco', sku: 'HE-ALG-86-BLA', colorName: 'Blanco Óptico', colorHex: '#FAFAFA', dyeLot: 'A-201', stock: 20, minOrderQty: 1 },
+      { id: 'v-man-crudo', sku: 'HS-TEX-150-CRU', colorName: 'Crudo Natural', colorHex: '#F0EAE0', dyeLot: 'T-204', stock: 34, minOrderQty: 1 },
+      { id: 'v-man-vison', sku: 'HS-TEX-150-VIS', colorName: 'Visón Rayas', colorHex: '#B9A392', dyeLot: 'T-209', stock: 26, minOrderQty: 1 },
+      { id: 'v-man-arena', sku: 'HS-TEX-150-ARE', colorName: 'Arena', colorHex: '#D8C4AD', dyeLot: 'T-208', stock: 16, minOrderQty: 1 },
+      { id: 'v-man-grafito', sku: 'HS-TEX-150-GRA', colorName: 'Grafito', colorHex: '#4E4C4A', dyeLot: 'T-212', stock: 10, minOrderQty: 1 },
     ],
   },
   {
-    id: 'prod-merino-sedificada',
-    sku: 'HE-MER-01',
-    name: 'Lana Merino Sedificada',
-    categoryId: 'hilados',
-    category: 'Hilados',
-    subcategory: 'Lanas e Invierno',
+    id: 'prod-lampara-yute-tiki',
+    sku: 'HS-ILU-TIKI',
+    name: 'Lámpara Yute Mini Tiki',
+    categoryId: 'cat-iluminacion',
+    category: 'Iluminación',
+    subcategoryId: 'sub-ilu-colgantes',
+    subcategory: 'Lámparas Colgantes',
     description:
-      'Hilado suave de fibra merino con terminación sedificada anti-pilling. Caída liviana para sweaters y tejidos de invierno.',
-    unitLabel: 'Pack x 5 madejas (500 g)',
-    packDetail: '5 madejas de 100 g',
-    packSize: 5,
-    wholesalePrice: 18900,
-    retailReferencePrice: 27500,
-    imageUrl: '/src/assets/images/yarn_merino_sedificada_1796148343457.jpg',
-    totalStock: 148,
-    composition: '70% Acrílico Sedificado · 30% Lana Merino',
-    needleRecommendation: 'Agujas 4.5 a 5.5 mm',
+      'Pantalla colgante tejida a mano en fibra natural de yute con florón y cable listo para instalar.',
+    unitLabel: 'Pack x 2 lámparas',
+    packDetail: '2 unidades con kit eléctrico',
+    packSize: 2,
+    wholesalePrice: 142600,
+    retailReferencePrice: 219400,
+    imageUrl: '/src/assets/images/yarn_totora_premium_1796148344830.jpg',
+    totalStock: 44,
+    composition: 'Yute Natural · Estructura Hierro',
     weeklyFeatured: true,
     wholesaleRank: 2,
     weeklyDemandText: '36 pedidos en Tigre y Tiendanube',
     isNewArrival: true,
-    restockNote: 'Nueva carta de tonos tierra',
+    restockNote: 'Nueva partida Yute y Kraft',
     variants: [
-      { id: 'v-mer-crudo', sku: 'HE-MER-01-CRU', colorName: 'Crudo Natural', colorHex: '#EFE9DD', dyeLot: 'P-412', stock: 34, minOrderQty: 1 },
-      { id: 'v-mer-rosa', sku: 'HE-MER-01-ROS', colorName: 'Rosa Viejo', colorHex: '#C98A82', dyeLot: 'P-418', stock: 28, minOrderQty: 1 },
-      { id: 'v-mer-vison', sku: 'HE-MER-01-VIS', colorName: 'Visón Suave', colorHex: '#B6A08E', dyeLot: 'P-416', stock: 26, minOrderQty: 1 },
-      { id: 'v-mer-camel', sku: 'HE-MER-01-CAM', colorName: 'Camel Cálido', colorHex: '#B68A57', dyeLot: 'P-415', stock: 22, minOrderQty: 1 },
-      { id: 'v-mer-salvia', sku: 'HE-MER-01-SAL', colorName: 'Verde Salvia', colorHex: '#8E9E8B', dyeLot: 'P-420', stock: 25, minOrderQty: 1 },
-      { id: 'v-mer-grafito', sku: 'HE-MER-01-GRA', colorName: 'Grafito', colorHex: '#4E4C4A', dyeLot: 'P-409', stock: 13, minOrderQty: 1 },
+      { id: 'v-tiki-natural', sku: 'HS-ILU-TIKI-NAT', colorName: 'Yute Natural (30 cm)', colorHex: '#C7AE8E', stock: 18, minOrderQty: 1 },
+      { id: 'v-tiki-negro', sku: 'HS-ILU-TIKI-NEG', colorName: 'Yute + Detalle Negro', colorHex: '#3B3937', stock: 14, minOrderQty: 1 },
+      { id: 'v-tiki-cobre', sku: 'HS-ILU-TIKI-COB', colorName: 'Yute + Florón Cobre', colorHex: '#B5726A', stock: 12, minOrderQty: 1 },
     ],
   },
   {
-    id: 'prod-totora-premium',
-    sku: 'HE-TOT-01',
-    name: 'Totora Premium Trenzada',
-    categoryId: 'hilados',
-    category: 'Hilados',
-    subcategory: 'Macramé y Totora',
+    id: 'prod-almohadon-rombo',
+    sku: 'HS-TEX-ROM',
+    name: 'Almohadón Lienzo Rombo Grande',
+    categoryId: 'cat-textil',
+    category: 'Textil',
+    subcategoryId: 'sub-tex-almohadones',
+    subcategory: 'Almohadones',
     description:
-      'Totora pareja sin nudos ni empates, elasticidad controlada para cestos, carteras, alfombras y decoración nórdica.',
-    unitLabel: 'Pack x 4 bobinas (1 kg)',
-    packDetail: '4 bobinas de 250 g',
+      'Funda en lienzo de algodón con bordado rombo artesanal y relleno siliconado incluido.',
+    unitLabel: 'Pack x 4 unidades',
+    packDetail: '4 almohadones 50x50 cm completos',
     packSize: 4,
-    wholesalePrice: 16200,
-    retailReferencePrice: 23900,
-    imageUrl: '/src/assets/images/yarn_totora_premium_1796148344830.jpg',
-    totalStock: 96,
-    composition: '90% Algodón Reciclado · 10% Elastano',
-    needleRecommendation: 'Crochet 8.0 a 10.0 mm',
+    wholesalePrice: 64700,
+    retailReferencePrice: 99600,
+    imageUrl: '/src/assets/images/vellon_siliconado_1796148346600.jpg',
+    totalStock: 72,
+    composition: 'Lienzo 100% Algodón · Vellón Siliconado',
     weeklyFeatured: true,
     wholesaleRank: 3,
     weeklyDemandText: '31 locales repusieron esta semana',
     isRestocked: true,
-    restockNote: 'Reingresó Avena y Terracota',
+    restockNote: 'Reingresó en Crudo y Rosa Viejo',
     variants: [
-      { id: 'v-tot-terra', sku: 'HE-TOT-01-TER', colorName: 'Terracota', colorHex: '#B5726A', dyeLot: 'T-091', stock: 24, minOrderQty: 1 },
-      { id: 'v-tot-avena', sku: 'HE-TOT-01-AVE', colorName: 'Avena Crudo', colorHex: '#E8DFD1', dyeLot: 'T-088', stock: 30, minOrderQty: 1 },
-      { id: 'v-tot-topo', sku: 'HE-TOT-01-TOP', colorName: 'Visón / Topo', colorHex: '#9A8B7E', dyeLot: 'T-094', stock: 18, minOrderQty: 1 },
-      { id: 'v-tot-carbon', sku: 'HE-TOT-01-CAR', colorName: 'Carbón Suave', colorHex: '#434548', dyeLot: 'T-092', stock: 14, minOrderQty: 1 },
-      { id: 'v-tot-salvia', sku: 'HE-TOT-01-SAL', colorName: 'Salvia', colorHex: '#8C9B8A', dyeLot: 'T-097', stock: 10, minOrderQty: 1 },
+      { id: 'v-rom-crudo', sku: 'HS-TEX-ROM-CRU', colorName: 'Crudo', colorHex: '#F3EFE8', stock: 30, minOrderQty: 1 },
+      { id: 'v-rom-rosa', sku: 'HS-TEX-ROM-ROS', colorName: 'Rosa Viejo', colorHex: '#CFA09B', stock: 22, minOrderQty: 1 },
+      { id: 'v-rom-vison', sku: 'HS-TEX-ROM-VIS', colorName: 'Visón', colorHex: '#B6A08E', stock: 20, minOrderQty: 1 },
     ],
   },
   {
-    id: 'prod-vellon-siliconado',
-    sku: 'HE-VEL-1KG',
-    name: 'Vellón Siliconado Premium',
-    categoryId: 'vellon-rellenos',
-    category: 'Vellón y Rellenos',
-    subcategory: 'Vellón Siliconado',
+    id: 'prod-difusor-refill',
+    sku: 'HS-ARO-DIF',
+    name: 'Difusor y Refill Vainilla & Coco',
+    categoryId: 'cat-aromatizacion',
+    category: 'Aromatización',
+    subcategoryId: 'sub-aro-difusores',
+    subcategory: 'Difusores y Refills',
     description:
-      'Fibra poliéster hueca siliconada hipoalergénica de máxima recuperación elástica. Lavable y sin grumos.',
-    unitLabel: 'Bolsa x 1 kg',
-    packDetail: 'Bolsa compactada de 1 kg',
-    packSize: 1,
-    wholesalePrice: 8400,
-    retailReferencePrice: 12900,
-    imageUrl: '/src/assets/images/vellon_siliconado_1796148346600.jpg',
-    totalStock: 85,
-    composition: '100% Fibra Poliéster Siliconada Virgen',
-    wholesaleRank: 4,
-    weeklyDemandText: '27 bultos despachados en 7 días',
-    variants: [
-      { id: 'v-vel-1kg', sku: 'HE-VEL-1KG-STD', colorName: 'Blanco Puro (Bolsa 1 kg)', colorHex: '#F8F9FA', stock: 45, minOrderQty: 1 },
-      { id: 'v-vel-500x2', sku: 'HE-VEL-500X2', colorName: 'Fraccionado (2 x 500 g)', colorHex: '#F1F2F4', stock: 28, minOrderQty: 1 },
-      { id: 'v-vel-5kg', sku: 'HE-VEL-5KG-ECO', colorName: 'Fardo Taller (5 kg)', colorHex: '#E9EBEE', stock: 12, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-agujas-crochet-ergo',
-    sku: 'HE-AGU-ERGO',
-    name: 'Agujas de Crochet Ergonométricas',
-    categoryId: 'agujas-accesorios',
-    category: 'Agujas y Accesorios',
-    subcategory: 'Crochet',
-    description:
-      'Punta de aluminio anodizado de deslizamiento suave con mango siliconado ergonómico que reduce la fatiga.',
-    unitLabel: 'Caja x 6 unidades por medida',
-    packDetail: '6 agujas del mismo número',
+      'Esencia concentrada de Hilos en Sueños con varillas de rattan natural. Aroma cálido de alta persistencia.',
+    unitLabel: 'Caja x 6 unidades',
+    packDetail: '6 frascos de 250 ml + varillas',
     packSize: 6,
-    wholesalePrice: 12800,
-    retailReferencePrice: 19200,
-    imageUrl: '/src/assets/images/crochet_ergonomicas_1796148346202.jpg',
-    totalStock: 112,
-    composition: 'Aluminio Pulido + Mango Soft-Touch',
-    weeklyFeatured: true,
-    variants: [
-      { id: 'v-agu-35', sku: 'HE-AGU-35MM', colorName: 'N° 3.5 mm (Salvia)', colorHex: '#84977B', stock: 22, minOrderQty: 1 },
-      { id: 'v-agu-40', sku: 'HE-AGU-40MM', colorName: 'N° 4.0 mm (Rosa Viejo)', colorHex: '#C98A82', stock: 26, minOrderQty: 1 },
-      { id: 'v-agu-45', sku: 'HE-AGU-45MM', colorName: 'N° 4.5 mm (Crema)', colorHex: '#EAE3D5', stock: 20, minOrderQty: 1 },
-      { id: 'v-agu-50', sku: 'HE-AGU-50MM', colorName: 'N° 5.0 mm (Arena)', colorHex: '#C7AE8E', stock: 19, minOrderQty: 1 },
-      { id: 'v-agu-55', sku: 'HE-AGU-55MM', colorName: 'N° 5.5 mm (Oliva)', colorHex: '#7B8C6E', stock: 14, minOrderQty: 1 },
-      { id: 'v-agu-60', sku: 'HE-AGU-60MM', colorName: 'N° 6.0 mm (Terracota)', colorHex: '#B5726A', stock: 11, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-combo-curva-algodon',
-    sku: 'HE-CMB-ALG10',
-    name: 'Combo Curva Colores Algodón 8/6 (x 3 kg)',
-    categoryId: 'kits-combos',
-    category: 'Kits y Combos Mayoristas',
-    subcategory: 'Packs por Curva de Colores',
-    description:
-      'Caja cerrada lista para vidriera: 30 ovillos de 100 g en los 6 tonos de mayor rotación de Hilos Ensueños.',
-    unitLabel: 'Caja cerrada x 3 kg (30 ovillos)',
-    packDetail: '6 tonos x 5 ovillos c/u',
-    packSize: 30,
-    wholesalePrice: 64900,
-    retailReferencePrice: 99000,
-    discountPercent: 12,
-    imageUrl: '/src/assets/images/yarn_algodon_peinado_1796148344826.jpg',
-    totalStock: 26,
-    composition: '100% Algodón Peinado · Curva Bestseller',
-    weeklyFeatured: true,
-    isNewArrival: true,
-    restockNote: 'Pack cerrado -12% extra',
-    variants: [
-      { id: 'v-cmb-tierra', sku: 'HE-CMB-ALG-TIE', colorName: 'Curva Tonos Tierra y Crudo', colorHex: '#C98A82', stock: 12, minOrderQty: 1 },
-      { id: 'v-cmb-pastel', sku: 'HE-CMB-ALG-PAS', colorName: 'Curva Pasteles Bebé', colorHex: '#E8DDD5', stock: 9, minOrderQty: 1 },
-      { id: 'v-cmb-basicos', sku: 'HE-CMB-ALG-BAS', colorName: 'Curva Básicos (Crudo/Negro/Arena)', colorHex: '#B9A392', stock: 5, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-kit-merceria',
-    sku: 'HE-MER-KIT',
-    name: 'Kit Mercería Artesanal (Tijera + Botones)',
-    categoryId: 'merceria',
-    category: 'Mercería',
-    subcategory: 'Botones y Broches',
-    description:
-      'Surtido exhibidor con tijeras cigüeña bronce mate, botones de madera natural torneada e hilo de lino.',
-    unitLabel: 'Pack x 10 sets surtidos',
-    packDetail: '10 sets individuales',
-    packSize: 10,
-    wholesalePrice: 21400,
-    retailReferencePrice: 32500,
+    wholesalePrice: 46800,
+    retailReferencePrice: 72000,
     imageUrl: '/src/assets/images/merceria_artesanal_1796148346886.jpg',
+    totalStock: 118,
+    composition: 'Esencia Aromática Premium · Vidrio',
+    weeklyFeatured: true,
+    wholesaleRank: 4,
+    weeklyDemandText: '27 cajas despachadas en 7 días',
+    isRestocked: true,
+    restockNote: 'Stock fresco Vainilla & Coco',
+    variants: [
+      { id: 'v-aro-vainilla', sku: 'HS-ARO-DIF-VAI', colorName: 'Vainilla & Coco', colorHex: '#E8DDD5', stock: 45, minOrderQty: 1 },
+      { id: 'v-aro-teverde', sku: 'HS-ARO-DIF-TEV', colorName: 'Té Verde & Lima', colorHex: '#8E9E8B', stock: 38, minOrderQty: 1 },
+      { id: 'v-aro-peonia', sku: 'HS-ARO-DIF-PEO', colorName: 'Peonía & Rosas', colorHex: '#C98A82', stock: 35, minOrderQty: 1 },
+    ],
+  },
+  {
+    id: 'prod-adorno-kraft-flecos',
+    sku: 'HS-DEC-KRF',
+    name: 'Adorno Kraft con Flecos',
+    categoryId: 'cat-decoracion',
+    category: 'Decoración',
+    subcategoryId: 'sub-dec-kraft',
+    subcategory: 'Adornos y Kraft',
+    description:
+      'Tapiz decorativo de pared tejido en papel kraft trenzado con flecos naturales. Pieza distintiva de Hilos en Sueños.',
+    unitLabel: 'Pack x 4 unidades',
+    packDetail: '4 adornos listos para colgar',
+    packSize: 4,
+    wholesalePrice: 68400,
+    retailReferencePrice: 105200,
+    imageUrl: '/src/assets/images/yarn_merino_sedificada_1796148343457.jpg',
     totalStock: 64,
-    composition: 'Latón Mate · Madera Haya · Lino Natural',
+    composition: 'Fibra Kraft Natural · Hilo Algodón',
     isNewArrival: true,
-    restockNote: 'Nuevo exhibidor madera',
+    restockNote: 'Nuevos tamaños Chico y Mediano',
     variants: [
-      { id: 'v-kit-bronce', sku: 'HE-MER-KIT-BRO', colorName: 'Tijera Bronce Mate', colorHex: '#B69963', stock: 22, minOrderQty: 1 },
-      { id: 'v-kit-madera', sku: 'HE-MER-KIT-MAD', colorName: 'Botones Madera Natural', colorHex: '#B8936C', stock: 20, minOrderQty: 1 },
-      { id: 'v-kit-lino', sku: 'HE-MER-KIT-LIN', colorName: 'Hilos Lino Crudo', colorHex: '#D8CEBC', stock: 14, minOrderQty: 1 },
-      { id: 'v-kit-mix', sku: 'HE-MER-KIT-MIX', colorName: 'Mix Exhibidor Completo', colorHex: '#C98A82', stock: 8, minOrderQty: 1 },
+      { id: 'v-krf-ch-nat', sku: 'HS-DEC-KRF-CHN', colorName: 'Chico · Natural', colorHex: '#D5BFA6', stock: 24, minOrderQty: 1 },
+      { id: 'v-krf-ch-neg', sku: 'HS-DEC-KRF-CHB', colorName: 'Chico · Natural con Negro', colorHex: '#4E4C4A', stock: 20, minOrderQty: 1 },
+      { id: 'v-krf-md-nat', sku: 'HS-DEC-KRF-MDN', colorName: 'Mediano · Natural', colorHex: '#C2A684', stock: 20, minOrderQty: 1 },
     ],
   },
   {
-    id: 'prod-cashmilon-47',
-    sku: 'HE-CAS-47',
-    name: 'Cashmilon Semigrueso 4/7',
-    categoryId: 'hilados',
-    category: 'Hilados',
-    subcategory: 'Acrílicos / Cashmilon',
+    id: 'prod-accesorio-hierro',
+    sku: 'HS-DEC-HIE',
+    name: 'Accesorio Hierro Portarrollo',
+    categoryId: 'cat-decoracion',
+    category: 'Decoración',
+    subcategoryId: 'sub-dec-hierro',
+    subcategory: 'Accesorios Hierro',
     description:
-      'Clásico hilado acrílico de alta rotación para temporada otoño-invierno. Excelente rendimiento y firmeza de color.',
-    unitLabel: 'Pack x 5 madejas (500 g)',
-    packDetail: '5 madejas de 100 g',
-    packSize: 5,
-    wholesalePrice: 13900,
-    retailReferencePrice: 20500,
-    imageUrl: '/src/assets/images/yarn_merino_sedificada_1796148343457.jpg',
-    totalStock: 165,
-    composition: '100% Fibra Acrílica Cashmilon',
-    needleRecommendation: 'Agujas 4.0 a 5.0 mm',
+      'Portarrollo de hierro artesanal cortado a láser con terminación negro mate u óxido natural.',
+    unitLabel: 'Pack x 6 unidades',
+    packDetail: '6 unidades por modelo',
+    packSize: 6,
+    wholesalePrice: 68600,
+    retailReferencePrice: 105600,
+    imageUrl: '/src/assets/images/crochet_ergonomicas_1796148346202.jpg',
+    totalStock: 92,
+    composition: 'Hierro Pintado / Óxido Protegido',
     variants: [
-      { id: 'v-cas-crudo', sku: 'HE-CAS-47-CRU', colorName: 'Crudo', colorHex: '#F2ECE1', dyeLot: 'C-118', stock: 40, minOrderQty: 1 },
-      { id: 'v-cas-vison', sku: 'HE-CAS-47-VIS', colorName: 'Visón', colorHex: '#A6907E', dyeLot: 'C-120', stock: 34, minOrderQty: 1 },
-      { id: 'v-cas-rosa', sku: 'HE-CAS-47-ROS', colorName: 'Rosa Viejo', colorHex: '#D1A09A', dyeLot: 'C-125', stock: 30, minOrderQty: 1 },
-      { id: 'v-cas-melange', sku: 'HE-CAS-47-MEL', colorName: 'Gris Melange', colorHex: '#A7A6A4', dyeLot: 'C-115', stock: 26, minOrderQty: 1 },
-      { id: 'v-cas-terra', sku: 'HE-CAS-47-TER', colorName: 'Terracota', colorHex: '#B96F5D', dyeLot: 'C-122', stock: 20, minOrderQty: 1 },
-      { id: 'v-cas-petroleo', sku: 'HE-CAS-47-PET', colorName: 'Petróleo', colorHex: '#3A5863', dyeLot: 'C-126', stock: 15, minOrderQty: 1 },
+      { id: 'v-hie-mar-neg', sku: 'HS-DEC-HIE-MNE', colorName: 'Negro · Mariposa', colorHex: '#2D2D2D', stock: 24, minOrderQty: 1 },
+      { id: 'v-hie-hoj-oxi', sku: 'HS-DEC-HIE-HOX', colorName: 'Óxido · Hoja', colorHex: '#8C5A4F', stock: 26, minOrderQty: 1 },
+      { id: 'v-hie-paj-oxi', sku: 'HS-DEC-HIE-POX', colorName: 'Óxido · Pajarito', colorHex: '#A0624C', stock: 22, minOrderQty: 1 },
+      { id: 'v-hie-paj-neg', sku: 'HS-DEC-HIE-PNE', colorName: 'Negro · Pajarito', colorHex: '#3A3A3A', stock: 20, minOrderQty: 1 },
     ],
   },
   {
-    id: 'prod-fantasia-boucle',
-    sku: 'HE-FAN-BOU',
-    name: 'Hilado Fantasía Bouclé Nube',
-    categoryId: 'hilados',
-    category: 'Hilados',
-    subcategory: 'Fantasía y Texturados',
+    id: 'prod-mesa-arrime-eco',
+    sku: 'HS-MUE-ARR',
+    name: 'Mesa Arrime Estante 100cm',
+    categoryId: 'cat-muebles',
+    category: 'Muebles',
+    subcategoryId: 'sub-mue-arrime',
+    subcategory: 'Mesas de Arrime y Estantes',
     description:
-      'Textura rizada súper mullida para sacos, chalecos y almohadones decorativos de tendencia.',
-    unitLabel: 'Pack x 5 ovillos (500 g)',
-    packDetail: '5 ovillos de 100 g',
-    packSize: 5,
-    wholesalePrice: 19600,
-    retailReferencePrice: 28900,
-    imageUrl: '/src/assets/images/yarn_merino_sedificada_1796148343457.jpg',
-    totalStock: 74,
-    composition: '80% Poliéster Soft · 20% Lana',
-    needleRecommendation: 'Agujas 6.0 a 7.0 mm',
-    isNewArrival: true,
-    restockNote: 'Ingresó Bouclé en Crudo y Arena',
-    variants: [
-      { id: 'v-bou-crudo', sku: 'HE-FAN-BOU-CRU', colorName: 'Crudo Nube', colorHex: '#F3EFE8', dyeLot: 'B-044', stock: 30, minOrderQty: 1 },
-      { id: 'v-bou-arena', sku: 'HE-FAN-BOU-ARE', colorName: 'Arena Tostada', colorHex: '#D3BEA6', dyeLot: 'B-045', stock: 24, minOrderQty: 1 },
-      { id: 'v-bou-rosa', sku: 'HE-FAN-BOU-ROS', colorName: 'Rosa Empolvado', colorHex: '#D5A7A2', dyeLot: 'B-048', stock: 20, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-marcadores-tijeras',
-    sku: 'HE-ACC-MAR',
-    name: 'Set Marcadores, Tijera y Centímetro',
-    categoryId: 'agujas-accesorios',
-    category: 'Agujas y Accesorios',
-    subcategory: 'Marcadores, Tijeras y Centímetros',
-    description:
-      'Accesorios de venta impulsiva en mostrador: candados marcadores pastel, tijera cortahilacha y centímetro retráctil.',
-    unitLabel: 'Pack x 12 blísters',
-    packDetail: '12 blísters listos para colgar',
-    packSize: 12,
-    wholesalePrice: 9200,
-    retailReferencePrice: 14500,
-    imageUrl: '/src/assets/images/merceria_artesanal_1796148346886.jpg',
-    totalStock: 88,
-    composition: 'Acero + Estuche Compacto',
-    variants: [
-      { id: 'v-acc-mar', sku: 'HE-ACC-MAR-PAS', colorName: 'Marcadores Pastel x 20 u.', colorHex: '#D8B3AE', stock: 38, minOrderQty: 1 },
-      { id: 'v-acc-tij', sku: 'HE-ACC-TIJ-BRO', colorName: 'Tijera Cigüeña Mini', colorHex: '#B69963', stock: 28, minOrderQty: 1 },
-      { id: 'v-acc-cen', sku: 'HE-ACC-CEN-ARE', colorName: 'Centímetro 150 cm Arena', colorHex: '#E0D4C8', stock: 22, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-cintas-elasticos',
-    sku: 'HE-MER-CIN',
-    name: 'Cinta Hilera de Algodón y Elásticos',
-    categoryId: 'merceria',
-    category: 'Mercería',
-    subcategory: 'Cintas y Elásticos',
-    description:
-      'Rollos mayoristas de cinta espiga 100% algodón y elástico partido suave para terminaciones textiles.',
-    unitLabel: 'Pack x 3 rollos (30 mts)',
-    packDetail: '3 rollos de 10 metros',
-    packSize: 3,
-    wholesalePrice: 7800,
-    retailReferencePrice: 12200,
-    imageUrl: '/src/assets/images/merceria_artesanal_1796148346886.jpg',
-    totalStock: 70,
-    composition: '100% Algodón Natural',
-    variants: [
-      { id: 'v-cin-crudo', sku: 'HE-MER-CIN-CRU', colorName: 'Espiga 20 mm Crudo', colorHex: '#EFE8DC', stock: 34, minOrderQty: 1 },
-      { id: 'v-cin-rosa', sku: 'HE-MER-CIN-ROS', colorName: 'Espiga 20 mm Rosa Viejo', colorHex: '#C98A82', stock: 20, minOrderQty: 1 },
-      { id: 'v-cin-ela', sku: 'HE-MER-ELA-BLA', colorName: 'Elástico Suave 15 mm', colorHex: '#F7F7F7', stock: 16, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-guata-plancha',
-    sku: 'HE-VEL-GUA',
-    name: 'Guata Siliconada en Rollo (150 g/m²)',
-    categoryId: 'vellon-rellenos',
-    category: 'Vellón y Rellenos',
-    subcategory: 'Guata',
-    description:
-      'Guata mullida pareja de 1.50 m de ancho para acolchados, cambiadores de bebé, patchwork y manualidades.',
-    unitLabel: 'Corte x 5 metros',
-    packDetail: 'Rollo fraccionado 5 m x 1.50 m',
-    packSize: 5,
-    wholesalePrice: 15400,
-    retailReferencePrice: 22900,
-    imageUrl: '/src/assets/images/vellon_siliconado_1796148346600.jpg',
-    totalStock: 42,
-    composition: '100% Poliéster Termofusionado',
-    variants: [
-      { id: 'v-gua-150', sku: 'HE-VEL-GUA-150', colorName: 'Guata 150 g (Estándar)', colorHex: '#F9F9FB', stock: 26, minOrderQty: 1 },
-      { id: 'v-gua-200', sku: 'HE-VEL-GUA-200', colorName: 'Guata 200 g (Extra Mullida)', colorHex: '#F0F1F4', stock: 16, minOrderQty: 1 },
-    ],
-  },
-  {
-    id: 'prod-combo-taller-kilo',
-    sku: 'HE-CMB-KILO',
-    name: 'Pack Surtido Invierno por Kilo (x 5 kg)',
-    categoryId: 'kits-combos',
-    category: 'Kits y Combos Mayoristas',
-    subcategory: 'Packs por Kilo',
-    description:
-      'Surtido mayorista de 5 kg combinando Cashmilon 4/7 y Merino Sedificada con 15% de ahorro directo.',
-    unitLabel: 'Bulto cerrado x 5 kg',
-    packDetail: '50 madejas de 100 g',
-    packSize: 50,
-    wholesalePrice: 129500,
-    retailReferencePrice: 185000,
-    discountPercent: 15,
+      'Estructura minimalista de hierro con doble plano de apoyo. Ideal para recibidores y exhibidores.',
+    unitLabel: 'Unidad mayorista',
+    packDetail: '1 mesa lista para entrega',
+    packSize: 1,
+    wholesalePrice: 141000,
+    retailReferencePrice: 217000,
     imageUrl: '/src/assets/images/yarn_totora_premium_1796148344830.jpg',
     totalStock: 18,
-    composition: 'Mix Cashmilon + Merino Sedificada',
+    composition: 'Hierro Estructural · Chapa Plegada',
+    weeklyFeatured: true,
     variants: [
-      { id: 'v-kilo-neutro', sku: 'HE-CMB-KIL-NEU', colorName: 'Paleta Neutros & Visón', colorHex: '#D8C9BA', stock: 10, minOrderQty: 1 },
-      { id: 'v-kilo-tierra', sku: 'HE-CMB-KIL-TIE', colorName: 'Paleta Terracota & Rosa Viejo', colorHex: '#C98A82', stock: 8, minOrderQty: 1 },
+      { id: 'v-arr-negro', sku: 'HS-MUE-ARR-NEG', colorName: 'Negro Mate', colorHex: '#252423', stock: 10, minOrderQty: 1 },
+      { id: 'v-arr-oxido', sku: 'HS-MUE-ARR-OXI', colorName: 'Óxido Natural', colorHex: '#8E5742', stock: 8, minOrderQty: 1 },
+    ],
+  },
+  {
+    id: 'prod-mesa-auxiliar-70',
+    sku: 'HS-MUE-AUX',
+    name: 'Mesa Auxiliar Redonda 70cm',
+    categoryId: 'cat-muebles',
+    category: 'Muebles',
+    subcategoryId: 'sub-mue-auxiliares',
+    subcategory: 'Mesas Auxiliares y Nido',
+    description:
+      'Mesa auxiliar liviana de tapa redonda en chapa pintada al horno para living o dormitorio.',
+    unitLabel: 'Pack x 2 mesas',
+    packDetail: '2 unidades surtidas o mismo color',
+    packSize: 2,
+    wholesalePrice: 110500,
+    retailReferencePrice: 170000,
+    imageUrl: '/src/assets/images/merceria_artesanal_1796148346886.jpg',
+    totalStock: 26,
+    composition: 'Chapa Pintada Epoxi',
+    variants: [
+      { id: 'v-aux-negro', sku: 'HS-MUE-AUX-NEG', colorName: 'Negro Mate', colorHex: '#2B2A29', stock: 14, minOrderQty: 1 },
+      { id: 'v-aux-arena', sku: 'HS-MUE-AUX-ARE', colorName: 'Arena Suave', colorHex: '#DED2C5', stock: 12, minOrderQty: 1 },
+    ],
+  },
+  {
+    id: 'prod-espejo-hierro-80',
+    sku: 'HS-ESP-80R',
+    name: 'Espejo Redondo Marco Hierro 80cm',
+    categoryId: 'cat-espejos',
+    category: 'Espejos',
+    subcategoryId: 'sub-esp-pared',
+    subcategory: 'Espejos de Pared',
+    description:
+      'Espejo circular con marco delgado en hierro soldado y espejo cristal 4 mm sin distorsión.',
+    unitLabel: 'Unidad mayorista',
+    packDetail: 'Embalaje reforzado para despacho',
+    packSize: 1,
+    wholesalePrice: 89500,
+    retailReferencePrice: 138000,
+    imageUrl: '/src/assets/images/merceria_artesanal_1796148346886.jpg',
+    totalStock: 22,
+    composition: 'Cristal 4 mm · Marco Hierro',
+    isNewArrival: true,
+    restockNote: 'Reingresó en 60 cm y 80 cm',
+    variants: [
+      { id: 'v-esp-neg', sku: 'HS-ESP-80R-NEG', colorName: 'Marco Negro Mate', colorHex: '#262524', stock: 12, minOrderQty: 1 },
+      { id: 'v-esp-bro', sku: 'HS-ESP-80R-BRO', colorName: 'Marco Bronce Suave', colorHex: '#B69963', stock: 10, minOrderQty: 1 },
+    ],
+  },
+  {
+    id: 'prod-cuadro-botanico-set',
+    sku: 'HS-CUA-BOT',
+    name: 'Set Cuadros Botánicos Madera Kiri',
+    categoryId: 'cat-cuadros',
+    category: 'Cuadros',
+    subcategoryId: 'sub-cua-sets',
+    subcategory: 'Sets de Pared',
+    description:
+      'Díptico enmarcado en madera kiri natural con lámina botánica en tonos neutros y vidrio protector.',
+    unitLabel: 'Pack x 2 sets (4 cuadros)',
+    packDetail: 'Marcos 30x40 cm con vidrio',
+    packSize: 2,
+    wholesalePrice: 54600,
+    retailReferencePrice: 84000,
+    imageUrl: '/src/assets/images/yarn_merino_sedificada_1796148343457.jpg',
+    totalStock: 34,
+    composition: 'Madera Kiri · Papel Algodón 250 g',
+    variants: [
+      { id: 'v-cua-kiri', sku: 'HS-CUA-BOT-KIR', colorName: 'Marco Madera Natural', colorHex: '#C7AE8E', stock: 20, minOrderQty: 1 },
+      { id: 'v-cua-blanco', sku: 'HS-CUA-BOT-BLA', colorName: 'Marco Blanco Lavado', colorHex: '#F4F1EC', stock: 14, minOrderQty: 1 },
+    ],
+  },
+  {
+    id: 'prod-camino-tejido',
+    sku: 'HS-TEX-240',
+    name: 'Camino Tejido Artesanal 240cm',
+    categoryId: 'cat-textil',
+    category: 'Textil',
+    subcategoryId: 'sub-tex-mantas',
+    subcategory: 'Mantas y Caminos',
+    description:
+      'Camino de mesa en algodón rústico tejido con terminación desflecada. Complemento ideal para comedores.',
+    unitLabel: 'Pack x 5 unidades',
+    packDetail: '5 caminos de 40x240 cm',
+    packSize: 5,
+    wholesalePrice: 65000,
+    retailReferencePrice: 100000,
+    imageUrl: '/src/assets/images/yarn_algodon_peinado_1796148344826.jpg',
+    totalStock: 58,
+    composition: '100% Algodón Rústico',
+    variants: [
+      { id: 'v-cam-crudo', sku: 'HS-TEX-240-CRU', colorName: 'Crudo', colorHex: '#EFE9DD', stock: 30, minOrderQty: 1 },
+      { id: 'v-cam-arena', sku: 'HS-TEX-240-ARE', colorName: 'Arena', colorHex: '#D8C4AD', stock: 28, minOrderQty: 1 },
+    ],
+  },
+  {
+    id: 'prod-gift-card-mayorista',
+    sku: 'HS-GIF-CARD',
+    name: 'Gift Card Hilos en Sueños',
+    categoryId: 'cat-gift-cards',
+    category: 'Gift Cards',
+    subcategoryId: 'sub-gif-digital',
+    subcategory: 'Gift Cards Digitales',
+    description:
+      'Orden de regalo canjeable en local de Tigre o tienda online www.hilosensuenios.com. Ideal para regalos empresariales.',
+    unitLabel: 'Pack x 5 tarjetas',
+    packDetail: 'Vouchers con código único',
+    packSize: 5,
+    wholesalePrice: 125000,
+    retailReferencePrice: 125000,
+    imageUrl: '/src/assets/images/merceria_artesanal_1796148346886.jpg',
+    totalStock: 50,
+    composition: 'Tarjeta Impresa / Código Digital',
+    variants: [
+      { id: 'v-gif-25k', sku: 'HS-GIF-25K', colorName: 'Digital · $25.000 c/u', colorHex: '#C98A82', stock: 30, minOrderQty: 1 },
+      { id: 'v-gif-imp', sku: 'HS-GIF-IMP', colorName: 'Sobre Impreso · $25.000 c/u', colorHex: '#E8DDD5', stock: 20, minOrderQty: 1 },
     ],
   },
 ];
@@ -432,7 +438,7 @@ const MOCK_PRODUCTS: Product[] = [
 export const DEMO_WHOLESALE_USER: WholesaleUser = {
   id: 'usr-tn-88412',
   fullName: 'Valeria Méndez',
-  businessName: 'Tejidos del Delta · Mercería',
+  businessName: 'Tejidos del Delta',
   email: 'valeria@tejidosdeldelta.com.ar',
   dniOrCuit: '27-34892104-6',
   phone: '+54 9 11 4920-8312',
@@ -440,7 +446,7 @@ export const DEMO_WHOLESALE_USER: WholesaleUser = {
   shippingAddress: 'Av. Cazón 1420, Local 4',
   city: 'Tigre',
   province: 'Buenos Aires',
-  priceList: 'Lista Mayorista B2B (-35%)',
+  priceList: 'Lista Mayorista',
   customerTier: 'Cliente Frecuente · Tiendanube',
   tiendanubeCustomerId: 'TN-88412',
   syncToTiendanube: true,
@@ -457,126 +463,87 @@ export const DEMO_WHOLESALE_USER: WholesaleUser = {
 function createInitialOrders(user: WholesaleUser): Order[] {
   const order1Items: OrderItem[] = [
     {
-      productId: 'prod-algodon-peinado-86',
-      productName: 'Hilo de Algodón Peinado 8/6',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 6 ovillos (600 g)',
-      unitPrice: 14500,
-      variantId: 'v-alg-crudo',
-      variantSku: 'HE-ALG-86-CRU',
-      colorName: 'Crudo',
+      productId: 'prod-manta-telar',
+      productName: 'Manta Telar Surtida 150x200cm',
+      categoryId: 'cat-textil',
+      category: 'Textil',
+      unitLabel: 'Pack x 4 unidades',
+      unitPrice: 91000,
+      variantId: 'v-man-crudo',
+      variantSku: 'HS-TEX-150-CRU',
+      colorName: 'Crudo Natural',
       colorHex: '#F0EAE0',
-      quantity: 5,
+      quantity: 2,
     },
     {
-      productId: 'prod-algodon-peinado-86',
-      productName: 'Hilo de Algodón Peinado 8/6',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 6 ovillos (600 g)',
-      unitPrice: 14500,
-      variantId: 'v-alg-rosa',
-      variantSku: 'HE-ALG-86-ROS',
-      colorName: 'Rosa Viejo',
-      colorHex: '#CFA09B',
-      quantity: 4,
-    },
-    {
-      productId: 'prod-algodon-peinado-86',
-      productName: 'Hilo de Algodón Peinado 8/6',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 6 ovillos (600 g)',
-      unitPrice: 14500,
-      variantId: 'v-alg-vison',
-      variantSku: 'HE-ALG-86-VIS',
-      colorName: 'Visón',
+      productId: 'prod-manta-telar',
+      productName: 'Manta Telar Surtida 150x200cm',
+      categoryId: 'cat-textil',
+      category: 'Textil',
+      unitLabel: 'Pack x 4 unidades',
+      unitPrice: 91000,
+      variantId: 'v-man-vison',
+      variantSku: 'HS-TEX-150-VIS',
+      colorName: 'Visón Rayas',
       colorHex: '#B9A392',
-      quantity: 3,
+      quantity: 1,
     },
     {
-      productId: 'prod-vellon-siliconado',
-      productName: 'Vellón Siliconado Premium',
-      categoryId: 'vellon-rellenos',
-      category: 'Vellón y Rellenos',
-      unitLabel: 'Bolsa x 1 kg',
-      unitPrice: 8400,
-      variantId: 'v-vel-1kg',
-      variantSku: 'HE-VEL-1KG-STD',
-      colorName: 'Blanco Puro (Bolsa 1 kg)',
-      colorHex: '#F8F9FA',
-      quantity: 4,
+      productId: 'prod-difusor-refill',
+      productName: 'Difusor y Refill Vainilla & Coco',
+      categoryId: 'cat-aromatizacion',
+      category: 'Aromatización',
+      unitLabel: 'Caja x 6 unidades',
+      unitPrice: 46800,
+      variantId: 'v-aro-vainilla',
+      variantSku: 'HS-ARO-DIF-VAI',
+      colorName: 'Vainilla & Coco',
+      colorHex: '#E8DDD5',
+      quantity: 2,
     },
   ];
 
   const order2Items: OrderItem[] = [
     {
-      productId: 'prod-merino-sedificada',
-      productName: 'Lana Merino Sedificada',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 5 madejas (500 g)',
-      unitPrice: 18900,
-      variantId: 'v-mer-crudo',
-      variantSku: 'HE-MER-01-CRU',
-      colorName: 'Crudo Natural',
-      colorHex: '#EFE9DD',
-      quantity: 3,
+      productId: 'prod-lampara-yute-tiki',
+      productName: 'Lámpara Yute Mini Tiki',
+      categoryId: 'cat-iluminacion',
+      category: 'Iluminación',
+      unitLabel: 'Pack x 2 lámparas',
+      unitPrice: 142600,
+      variantId: 'v-tiki-natural',
+      variantSku: 'HS-ILU-TIKI-NAT',
+      colorName: 'Yute Natural (30 cm)',
+      colorHex: '#C7AE8E',
+      quantity: 1,
     },
     {
-      productId: 'prod-merino-sedificada',
-      productName: 'Lana Merino Sedificada',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 5 madejas (500 g)',
-      unitPrice: 18900,
-      variantId: 'v-mer-rosa',
-      variantSku: 'HE-MER-01-ROS',
-      colorName: 'Rosa Viejo',
-      colorHex: '#C98A82',
-      quantity: 2,
-    },
-    {
-      productId: 'prod-agujas-crochet-ergo',
-      productName: 'Agujas de Crochet Ergonométricas',
-      categoryId: 'agujas-accesorios',
-      category: 'Agujas y Accesorios',
-      unitLabel: 'Caja x 6 unidades por medida',
-      unitPrice: 12800,
-      variantId: 'v-agu-40',
-      variantSku: 'HE-AGU-40MM',
-      colorName: 'N° 4.0 mm (Rosa Viejo)',
-      colorHex: '#C98A82',
+      productId: 'prod-almohadon-rombo',
+      productName: 'Almohadón Lienzo Rombo Grande',
+      categoryId: 'cat-textil',
+      category: 'Textil',
+      unitLabel: 'Pack x 4 unidades',
+      unitPrice: 64700,
+      variantId: 'v-rom-crudo',
+      variantSku: 'HS-TEX-ROM-CRU',
+      colorName: 'Crudo',
+      colorHex: '#F3EFE8',
       quantity: 2,
     },
   ];
 
   const order3Items: OrderItem[] = [
     {
-      productId: 'prod-totora-premium',
-      productName: 'Totora Premium Trenzada',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 4 bobinas (1 kg)',
-      unitPrice: 16200,
-      variantId: 'v-tot-avena',
-      variantSku: 'HE-TOT-01-AVE',
-      colorName: 'Avena Crudo',
-      colorHex: '#E8DFD1',
-      quantity: 3,
-    },
-    {
-      productId: 'prod-totora-premium',
-      productName: 'Totora Premium Trenzada',
-      categoryId: 'hilados',
-      category: 'Hilados',
-      unitLabel: 'Pack x 4 bobinas (1 kg)',
-      unitPrice: 16200,
-      variantId: 'v-tot-terra',
-      variantSku: 'HE-TOT-01-TER',
-      colorName: 'Terracota',
-      colorHex: '#B5726A',
+      productId: 'prod-adorno-kraft-flecos',
+      productName: 'Adorno Kraft con Flecos',
+      categoryId: 'cat-decoracion',
+      category: 'Decoración',
+      unitLabel: 'Pack x 4 unidades',
+      unitPrice: 68400,
+      variantId: 'v-krf-ch-nat',
+      variantSku: 'HS-DEC-KRF-CHN',
+      colorName: 'Chico · Natural',
+      colorHex: '#D5BFA6',
       quantity: 2,
     },
   ];
@@ -584,54 +551,54 @@ function createInitialOrders(user: WholesaleUser): Order[] {
   return [
     {
       id: 'ord-1042',
-      orderNumber: 'HE-2026-1042',
+      orderNumber: 'HS-2026-1042',
       createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5).toISOString(),
       status: 'Confirmado',
       items: order1Items,
-      subtotal: 207600,
-      totalUnits: 16,
-      notes: 'Misma partida de teñido en Crudo y Rosa Viejo. Retiro por Casuarinas 60, Tigre.',
+      subtotal: 366600,
+      totalUnits: 5,
+      notes: 'Retiro por Casuarinas 60, Tigre.',
       whatsappMessage: buildWhatsAppMessage(
-        'HE-2026-1042',
+        'HS-2026-1042',
         user,
         order1Items,
-        207600,
-        'Misma partida de teñido en Crudo y Rosa Viejo. Retiro por Casuarinas 60, Tigre.'
+        366600,
+        'Retiro por Casuarinas 60, Tigre.'
       ),
       syncedWithSystem: true,
     },
     {
       id: 'ord-1029',
-      orderNumber: 'HE-2026-1029',
+      orderNumber: 'HS-2026-1029',
       createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 19).toISOString(),
       status: 'Entregado',
       items: order2Items,
-      subtotal: 120100,
-      totalUnits: 7,
+      subtotal: 272000,
+      totalUnits: 3,
       notes: 'Envío por moto a Av. Cazón 1420 de 10 a 16 hs.',
       whatsappMessage: buildWhatsAppMessage(
-        'HE-2026-1029',
+        'HS-2026-1029',
         user,
         order2Items,
-        120100,
+        272000,
         'Envío por moto a Av. Cazón 1420 de 10 a 16 hs.'
       ),
       syncedWithSystem: true,
     },
     {
       id: 'ord-1011',
-      orderNumber: 'HE-2026-1011',
+      orderNumber: 'HS-2026-1011',
       createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 36).toISOString(),
       status: 'Entregado',
       items: order3Items,
-      subtotal: 81000,
-      totalUnits: 5,
+      subtotal: 136800,
+      totalUnits: 2,
       notes: 'Retiro por el local de Tigre.',
       whatsappMessage: buildWhatsAppMessage(
-        'HE-2026-1011',
+        'HS-2026-1011',
         user,
         order3Items,
-        81000,
+        136800,
         'Retiro por el local de Tigre.'
       ),
       syncedWithSystem: true,
@@ -642,33 +609,36 @@ function createInitialOrders(user: WholesaleUser): Order[] {
 const INITIAL_NOTIFICATIONS: PushNotification[] = [
   {
     id: 'notif-1',
-    title: 'Entró partida nueva de Algodón 8/6',
-    body: 'Repusimos Crudo, Rosa Viejo y Visón — los tonos de tu último pedido mayorista.',
-    category: 'Hilados',
+    title: 'Entró reposición de Mantas Telar',
+    body: 'Repusimos Crudo Natural y Visón Rayas — los tonos de tu último pedido.',
+    categoryId: 'cat-textil',
+    category: 'Textil',
     alertType: 'colorRestocks',
     createdAt: new Date(Date.now() - 1000 * 60 * 35).toISOString(),
     read: false,
-    productId: 'prod-algodon-peinado-86',
+    productId: 'prod-manta-telar',
   },
   {
     id: 'notif-2',
-    title: 'Combo Curva de Colores -12% extra',
-    body: 'Caja cerrada de 3 kg de Algodón Peinado lista para despacho en Casuarinas 60.',
-    category: 'Kits y Combos Mayoristas',
-    alertType: 'bulkDeals',
+    title: 'Nueva partida en Lámparas de Yute',
+    body: 'Ya disponibles Mini Tiki y Bombay con stock para retiro inmediato en Tigre.',
+    categoryId: 'cat-iluminacion',
+    category: 'Iluminación',
+    alertType: 'seasonalArrivals',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString(),
     read: false,
-    productId: 'prod-combo-curva-algodon',
+    productId: 'prod-lampara-yute-tiki',
   },
   {
     id: 'notif-3',
-    title: 'Stock fresco de Vellón Siliconado',
-    body: 'Disponibles bolsas de 1 kg y fardos taller de 5 kg con entrega inmediata.',
-    category: 'Vellón y Rellenos',
-    alertType: 'colorRestocks',
+    title: 'Stock renovado en Aromatización',
+    body: 'Cajas x 6 de Difusores y Refills Vainilla & Coco listas para despacho.',
+    categoryId: 'cat-aromatizacion',
+    category: 'Aromatización',
+    alertType: 'bulkDeals',
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 22).toISOString(),
     read: true,
-    productId: 'prod-vellon-siliconado',
+    productId: 'prod-difusor-refill',
   },
 ];
 
@@ -689,22 +659,21 @@ export function buildWhatsAppMessage(
 ): string {
   const totalPacks = items.reduce((sum, item) => sum + item.quantity, 0);
   const lines = [
-    `*PEDIDO MAYORISTA — HILOS ENSUEÑOS*`,
+    `*PEDIDO MAYORISTA — HILOS EN SUEÑOS*`,
     `N° de Orden: *#${orderNumber}*`,
     `--------------------------------`,
-    `*Mayorista:* ${user.businessName} (${user.fullName})`,
+    `*Cliente:* ${user.businessName} (${user.fullName})`,
     `*CUIT/DNI:* ${user.dniOrCuit} · ${user.taxCondition}`,
-    `*Lista:* ${user.priceList}`,
     `*Entrega:* ${user.shippingAddress}, ${user.city}`,
     `--------------------------------`,
-    `*DETALLE (${totalPacks} packs/bultos):*`,
+    `*DETALLE (${totalPacks} packs/unidades):*`,
   ];
 
   items.forEach((item, index) => {
     const lineTotal = item.unitPrice * item.quantity;
     lines.push(
       `${index + 1}. *${item.productName}*`,
-      `   SKU: ${item.variantSku} | Color: ${item.colorName}`,
+      `   SKU: ${item.variantSku} | Variante: ${item.colorName}`,
       `   Cant: ${item.quantity} x ${formatARS(item.unitPrice)} = *${formatARS(lineTotal)}*`
     );
   });
@@ -718,7 +687,7 @@ export function buildWhatsAppMessage(
 
   lines.push(
     ``,
-    `_Enviado desde App Mayorista Hilos Ensueños (Casuarinas 60, Tigre · ${API_CONFIG.storeWebsite})_`
+    `_Enviado desde App Mayorista Hilos en Sueños (Casuarinas 60, Tigre · ${API_CONFIG.storeWebsite})_`
   );
 
   return lines.join('\n');
@@ -731,54 +700,50 @@ export function getWhatsAppUrl(message: string): string {
 export function computeInterestProfile(
   orders: Order[],
   products: Product[],
+  categories: Category[],
   viewedProductCounts: Record<string, number>
 ): UserInterestProfile {
-  const scores: Record<CategoryName, number> = {
-    Hilados: 0,
-    'Agujas y Accesorios': 0,
-    Mercería: 0,
-    'Vellón y Rellenos': 0,
-    'Kits y Combos Mayoristas': 0,
-  };
+  const scores: Record<CategoryId, number> = {};
+  categories.forEach((cat) => {
+    scores[cat.id] = 0;
+  });
 
   const colorFreq: Record<string, number> = {};
 
   orders.forEach((order, orderIndex) => {
     const recencyMultiplier = orderIndex === 0 ? 1.5 : orderIndex === 1 ? 1.2 : 1;
     order.items.forEach((item) => {
-      scores[item.category] = Math.round(
-        (scores[item.category] || 0) + item.quantity * 12 * recencyMultiplier
+      scores[item.categoryId] = Math.round(
+        (scores[item.categoryId] || 0) + item.quantity * 12 * recencyMultiplier
       );
       const baseColor = item.colorName.split('(')[0].trim();
       colorFreq[baseColor] = (colorFreq[baseColor] || 0) + item.quantity;
     });
   });
 
-  // Incorporar productos vistos recientemente en el motor de afinidad
   let totalViews = 0;
   Object.entries(viewedProductCounts).forEach(([productId, count]) => {
     totalViews += count;
     const prod = products.find((p) => p.id === productId);
     if (prod) {
-      scores[prod.category] = Math.round((scores[prod.category] || 0) + count * 8);
+      scores[prod.categoryId] = Math.round((scores[prod.categoryId] || 0) + count * 8);
     }
   });
 
   const maxScore = Math.max(...Object.values(scores), 1);
-  const categoryNames = STORE_CATEGORIES.map((c) => c.name);
-  const normalizedScores = {} as Record<CategoryName, number>;
+  const normalizedScores: Record<CategoryId, number> = {};
 
-  categoryNames.forEach((cat) => {
-    const raw = scores[cat] || 0;
-    normalizedScores[cat] =
+  categories.forEach((cat) => {
+    const raw = scores[cat.id] || 0;
+    normalizedScores[cat.id] =
       orders.length === 0 && totalViews === 0
-        ? 20
+        ? 15
         : Math.min(100, Math.round((raw / maxScore) * 100));
   });
 
-  const topCategories = [...categoryNames].sort(
-    (a, b) => normalizedScores[b] - normalizedScores[a]
-  );
+  const topCategoryIds = [...categories]
+    .sort((a, b) => (normalizedScores[b.id] || 0) - (normalizedScores[a.id] || 0))
+    .map((c) => c.id);
 
   const favoriteColors = Object.entries(colorFreq)
     .sort((a, b) => b[1] - a[1])
@@ -787,8 +752,8 @@ export function computeInterestProfile(
 
   return {
     categoryScores: normalizedScores,
-    topCategories,
-    favoriteColors: favoriteColors.length > 0 ? favoriteColors : ['Crudo', 'Rosa Viejo', 'Visón'],
+    topCategoryIds,
+    favoriteColors: favoriteColors.length > 0 ? favoriteColors : ['Crudo Natural', 'Visón', 'Arena'],
     viewedProductCounts,
     totalOrders: orders.length,
     totalViews,
@@ -865,6 +830,21 @@ function writeStorage<T>(key: string, value: T): void {
 }
 
 export const wholesaleApi = {
+  async getCategories(): Promise<Category[]> {
+    if (API_CONFIG.baseUrl) {
+      try {
+        const res = await fetch(`${API_CONFIG.baseUrl}/api/wholesale/categories`);
+        if (res.ok) {
+          const data = (await res.json()) as Category[];
+          return [...data].sort((a, b) => a.sortOrder - b.sortOrder);
+        }
+      } catch {
+        // Fallback offline/cache
+      }
+    }
+    return [...DEFAULT_CATEGORIES].sort((a, b) => a.sortOrder - b.sortOrder);
+  },
+
   async getProducts(): Promise<Product[]> {
     if (API_CONFIG.baseUrl) {
       try {
@@ -875,10 +855,6 @@ export const wholesaleApi = {
       }
     }
     return MOCK_PRODUCTS;
-  },
-
-  getCategories(): Category[] {
-    return STORE_CATEGORIES;
   },
 
   getStoredSession(): WholesaleUser | null {
@@ -929,7 +905,7 @@ export const wholesaleApi = {
           fullName: idNorm.includes('@')
             ? idNorm.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())
             : 'Cliente Mayorista Tiendanube',
-          businessName: 'Mercería & Tejidos Asociados',
+          businessName: 'Deco & Textil Asociados',
           syncStatus: 'linked_existing',
           lastSyncedAt: new Date().toISOString(),
         };
@@ -974,7 +950,7 @@ export const wholesaleApi = {
       shippingAddress: input.shippingAddress.trim(),
       city: input.city.trim() || 'Tigre',
       province: 'Buenos Aires',
-      priceList: 'Lista Mayorista Inicial (-30%)',
+      priceList: 'Lista Mayorista',
       customerTier: 'Nuevo Mayorista PWA',
       tiendanubeCustomerId: `TN-NEW-${String(Date.now()).slice(-5)}`,
       syncToTiendanube: true,
@@ -1031,7 +1007,7 @@ export const wholesaleApi = {
   ): Promise<{ order: Order; updatedOrders: Order[] }> {
     const existingOrders = this.getOrders(user);
     const nextSeq = 1043 + existingOrders.length;
-    const orderNumber = `HE-2026-${nextSeq}`;
+    const orderNumber = `HS-2026-${nextSeq}`;
     const orderItems: OrderItem[] = cartItems.map((c) => ({
       productId: c.productId,
       productName: c.productName,
@@ -1113,41 +1089,16 @@ export const wholesaleApi = {
 
   generateProfiledPush(
     profile: UserInterestProfile,
+    categories: Category[],
+    products: Product[],
     prefs: AlertPreferences
   ): PushNotification {
-    const topCategory = profile.topCategories[0] || 'Hilados';
-    const favColor = profile.favoriteColors[0] || 'Rosa Viejo';
-    const secondColor = profile.favoriteColors[1] || 'Crudo';
+    const topCategoryId = profile.topCategoryIds[0] || categories[0]?.id || 'cat-textil';
+    const topCategory = categories.find((c) => c.id === topCategoryId);
+    const matchingProduct =
+      products.find((p) => p.categoryId === topCategoryId) || products[0];
+    const favColor = profile.favoriteColors[0] || 'Crudo Natural';
 
-    const templates: Record<CategoryName, { title: string; body: string; productId: string }> = {
-      Hilados: {
-        title: `¡Repusimos Algodón 8/6 en ${favColor} y ${secondColor}!`,
-        body: `Nueva partida uniforme lista en Tigre. Tocá para reservar tus packs mayoristas.`,
-        productId: 'prod-algodon-peinado-86',
-      },
-      'Agujas y Accesorios': {
-        title: `Reingresaron Agujas Crochet Ergonométricas`,
-        body: `Cajas x 6 unidades disponibles del N° 3.5 al 6.0 mm para tu mostrador.`,
-        productId: 'prod-agujas-crochet-ergo',
-      },
-      Mercería: {
-        title: `Nuevo Kit Mercería Artesanal en stock`,
-        body: `Tijeras cigüeña bronce mate y botones de madera en pack x 10 sets.`,
-        productId: 'prod-kit-merceria',
-      },
-      'Vellón y Rellenos': {
-        title: `Stock fresco de Vellón Siliconado y Guata`,
-        body: `Bolsas de 1 kg y fardos de 5 kg listos para retiro por Casuarinas 60.`,
-        productId: 'prod-vellon-siliconado',
-      },
-      'Kits y Combos Mayoristas': {
-        title: `Combo Curva de Colores con -12% extra`,
-        body: `Caja cerrada de 3 kg en los tonos más pedidos de www.hilosensuenios.com.`,
-        productId: 'prod-combo-curva-algodon',
-      },
-    };
-
-    const chosen = templates[topCategory];
     const alertType: keyof AlertPreferences = prefs.colorRestocks
       ? 'colorRestocks'
       : prefs.seasonalArrivals
@@ -1158,13 +1109,16 @@ export const wholesaleApi = {
 
     return {
       id: `push-${Date.now()}`,
-      title: chosen.title,
-      body: chosen.body,
-      category: topCategory,
+      title: matchingProduct
+        ? `Reposición en ${topCategory?.name || matchingProduct.category}: ${matchingProduct.name}`
+        : `Novedades en ${topCategory?.name || 'Hilos en Sueños'}`,
+      body: `Ya ingresó stock renovado en ${favColor} y tonos neutros en Casuarinas 60, Tigre.`,
+      categoryId: topCategoryId,
+      category: topCategory?.name || matchingProduct?.category || 'Decoración',
       alertType,
       createdAt: new Date().toISOString(),
       read: false,
-      productId: chosen.productId,
+      productId: matchingProduct?.id,
     };
   },
 };

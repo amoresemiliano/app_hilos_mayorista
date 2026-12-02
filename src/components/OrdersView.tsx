@@ -41,7 +41,7 @@ export const OrdersView: React.FC<OrdersViewProps> = ({
   return (
     <div className="px-4 pt-4 pb-6">
       <div className="mb-4">
-        <h1 className="font-display text-xl font-semibold text-[#2D2D2D]">Mis Pedidos</h1>
+        <h1 className="font-display text-xl font-semibold text-[#2D2D2D]">Mis pedidos</h1>
         <p className="mt-0.5 text-xs text-[#757575]">
           Historial cronológico y repetición completa en 1 clic.
         </p>

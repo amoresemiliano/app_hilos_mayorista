@@ -183,7 +183,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
         <div className="mt-3.5 space-y-2.5">
           {categories.map((cat) => {
-            const score = interestProfile.categoryScores[cat.name] || 0;
+            const score = interestProfile.categoryScores[cat.id] || 0;
             return (
               <div key={cat.id}>
                 <div className="flex items-center justify-between text-xs mb-1">

@@ -32,9 +32,10 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onGoHome}
+          aria-label="Hilos en Sueños — Ir al inicio"
           className="font-display text-[19px] font-semibold tracking-tight text-[#2D2D2D] whitespace-nowrap shrink-0 cursor-pointer text-left"
         >
-          Hilos Ensueños
+          Hilos en Sueños
         </button>
 
         <div className="flex items-center gap-1 shrink-0">

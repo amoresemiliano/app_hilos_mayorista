@@ -1,22 +1,20 @@
-export type CategoryId =
-  | 'hilados'
-  | 'agujas-accesorios'
-  | 'merceria'
-  | 'vellon-rellenos'
-  | 'kits-combos';
+export type CategoryId = string;
+export type SubcategoryId = string;
 
-export type CategoryName =
-  | 'Hilados'
-  | 'Agujas y Accesorios'
-  | 'Mercería'
-  | 'Vellón y Rellenos'
-  | 'Kits y Combos Mayoristas';
+export interface Subcategory {
+  id: SubcategoryId;
+  categoryId: CategoryId;
+  slug: string;
+  name: string;
+  sortOrder: number;
+}
 
 export interface Category {
   id: CategoryId;
-  name: CategoryName;
-  shortName: string;
-  subcategories: string[];
+  slug: string;
+  name: string;
+  sortOrder: number;
+  subcategories: Subcategory[];
 }
 
 export interface ProductVariant {
@@ -34,7 +32,8 @@ export interface Product {
   sku: string;
   name: string;
   categoryId: CategoryId;
-  category: CategoryName;
+  category: string;
+  subcategoryId: SubcategoryId;
   subcategory: string;
   description: string;
   unitLabel: string;
@@ -47,7 +46,7 @@ export interface Product {
   composition: string;
   needleRecommendation?: string;
   weeklyFeatured?: boolean;
-  wholesaleRank?: number; // 1, 2, 3, 4 for "Los más vistos por mayoristas"
+  wholesaleRank?: number;
   weeklyDemandText?: string;
   isNewArrival?: boolean;
   isRestocked?: boolean;
@@ -88,7 +87,7 @@ export interface CartItem {
   productName: string;
   productImage: string;
   categoryId: CategoryId;
-  category: CategoryName;
+  category: string;
   unitLabel: string;
   unitPrice: number;
   variantId: string;
@@ -105,7 +104,7 @@ export interface OrderItem {
   productId: string;
   productName: string;
   categoryId: CategoryId;
-  category: CategoryName;
+  category: string;
   unitLabel: string;
   unitPrice: number;
   variantId: string;
@@ -136,8 +135,8 @@ export interface HabitualProductSummary {
 }
 
 export interface UserInterestProfile {
-  categoryScores: Record<CategoryName, number>;
-  topCategories: CategoryName[];
+  categoryScores: Record<CategoryId, number>;
+  topCategoryIds: CategoryId[];
   favoriteColors: string[];
   viewedProductCounts: Record<string, number>;
   totalOrders: number;
@@ -149,7 +148,8 @@ export interface PushNotification {
   id: string;
   title: string;
   body: string;
-  category: CategoryName;
+  categoryId: CategoryId;
+  category: string;
   alertType: keyof AlertPreferences;
   createdAt: string;
   read: boolean;
